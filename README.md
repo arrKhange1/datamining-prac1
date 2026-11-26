@@ -1,7 +1,6 @@
 # datamining-prac1
 
-Практика 1: консольный поиск по архиву [Common Crawl](https://commoncrawl.org/)  
-(CDX-индекс + опциональная загрузка текста из WARC).
+Практика 1 — поиск по Common Crawl (CDX + WARC).
 
 ## Установка
 
@@ -11,37 +10,56 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Использование
+## Запуск
 
 ```bash
-# поиск по ключевым словам
-python main.py Пермь Политех --limit 10
-
-# фильтр по домену
-python main.py --domain pstu.ru --limit 10
-
-# ключевые слова + домен
-python main.py ИТАС --domain pstu.ru --limit 5
-
-# с фрагментом текста страницы (Range-запрос к WARC)
-python main.py Пермь --domain pstu.ru --limit 3 --show-text
+python main.py Пермь --domain pstu.ru --limit 10
+python main.py Пермь --domain pstu.ru --limit 5 --show-text
 ```
 
-## Аргументы
-
-| Аргумент | Описание |
+| | |
 |---|---|
-| `keywords` | одно или несколько ключевых слов |
-| `--domain` | фильтр по домену |
-| `--limit` | число результатов (по умолчанию 10) |
-| `--show-text` | загрузить заголовок и фрагмент текста из WARC |
+| `keywords` | слова для поиска |
+| `--domain` | домен |
+| `--limit` | сколько результатов (по умолчанию 10) |
+| `--show-text` | подтянуть title и кусок текста из WARC |
 
-## Вывод
+В таблице: URL, дата, заголовок, текст (если был `--show-text`).
 
-Таблица: URL, дата архивации, заголовок, фрагмент текста (если `--show-text`).
+## Исследовательские запросы
 
-## Пример исследовательского запроса
+### 1. Пермь / Политех
 
 ```bash
-python main.py ИТАС --domain pstu.ru --limit 5 --show-text
+python main.py Пермь Политех --domain pstu.ru --limit 10
+python main.py Пермь --domain pstu.ru --limit 5 --show-text
+```
+
+Без `--show-text`:
+
+![cdx](docs/run-perm-cdx.png)
+
+С `--show-text`:
+
+![show-text](docs/run-perm-show-text.png)
+
+### 2. Кафедра ИТАС
+
+```bash
+python main.py ИТАС --domain pstu.ru --limit 10
+python main.py ИТАС --domain pstu.ru --limit 3 --show-text
+```
+
+### 3. МГУ vs МФТИ
+
+```bash
+python main.py МГУ --domain msu.ru --limit 10
+python main.py МФТИ --domain mipt.ru --limit 10
+```
+
+### 4. Пастернак + Пермь
+
+```bash
+python main.py Пастернак --domain wikipedia.org --limit 10
+python main.py Пастернак Пермь --domain wikipedia.org --limit 5 --show-text
 ```
