@@ -40,3 +40,8 @@ python main.py Пермь --domain pstu.ru --limit 3 --show-text
 
 Таблица: URL, дата архивации, заголовок, фрагмент текста (если `--show-text`).
 
+## Пример исследовательского запроса
+
+```bash
+python main.py ИТАС --domain pstu.ru --limit 5 --show-text
+```
