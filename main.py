@@ -51,7 +51,7 @@ def run(keywords: List[str], domain: str | None, limit: int, show_text: bool) ->
         print("Укажите keywords и/или --domain", file=sys.stderr)
         return 2
 
-    print("Ищу в CDX-индексе Common Crawl...")
+    print("Ищу в CDX-индексе Common Crawl...", flush=True)
     try:
         records = search_cdx(keywords=list(keywords), domain=domain, limit=limit)
     except Exception as exc:  # noqa: BLE001
