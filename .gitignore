@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.Python
+.DS_Store
+.cursor/
+output/
+*.warc
+*.warc.gz
