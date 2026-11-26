@@ -39,3 +39,4 @@ python main.py Пермь --domain pstu.ru --limit 3 --show-text
 ## Вывод
 
 Таблица: URL, дата архивации, заголовок, фрагмент текста (если `--show-text`).
+
